@@ -9,9 +9,9 @@ module stopwatch(
 wire at_60;
 wire counter_rst;
 
-assign at_60 = state[5] & state[4] & state[3] & state[2];
+assign at_60 = state[5] & state[4] & state[3] & state[2]; // 1 when count reaches 60
 
-assign counter_rst = rst | at_60;
+assign counter_rst = rst | at_60; // reset on button OR when reaching 60
 
 upcounter counter(
 .clk(clk),

@@ -10,9 +10,9 @@ module timer(
 wire zero;
 wire cen;
 
-assign zero = ~state[5] & ~state[4] & ~state[3] & ~state[2] & ~state[1] & ~state[0];
+assign zero = ~state[5] & ~state[4] & ~state[3] & ~state[2] & ~state[1] & ~state[0]; // 1 when count is 0
 
-assign cen = en & ~zero;
+assign cen = en & ~zero; // stops count at 0 so it doesnt warp to 63
 
 downcounter counter(
 .clk(clk),
