@@ -8,7 +8,7 @@ output [5:0] s
 wire [5:0] d;
 wire [6:0] c;
 
-wire [5:0] b = {5'b00000, en};
+wire [5:0] b = {5'b00000, en}; // adds 1 when running and 0 when paused.
 
 assign c[0] = 1'b0;
 

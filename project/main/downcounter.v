@@ -18,11 +18,11 @@ genvar i;
 generate
 for (i = 0; i < 6; i = i + 1) begin : count
 
-assign dec[i] = s[i] ^ t[i];
+assign dec[i] = s[i] ^ t[i]; //flips this bit if all lower bits are 0
 
-assign t[i+1] = ~s[i] & t[i];
+assign t[i+1] = ~s[i] & t[i]; //Ignore flip up only if this bit was 0
 
-assign d[i] = load ? load_value[i] : dec[i];
+assign d[i] = load ? load_value[i] : dec[i]; //load has priority over counting.
 
 dff ff (
 .d(d[i]),

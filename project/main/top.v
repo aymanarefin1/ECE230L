@@ -40,9 +40,9 @@ wire [5:0] load_value = sw[15:10];
 wire [5:0] stopwatch_state;
 wire [5:0] timer_state;
 
-wire stopwatch_en = run & ~mode;
-wire timer_en = run & mode;
-wire [5:0] count = mode ? timer_state :stopwatch_state;
+wire stopwatch_en = run & ~mode; // stopwatch runs only when its in stopwatch mode
+wire timer_en = run & mode; // timer runs only when in timer mode
+wire [5:0] count = mode ? timer_state :stopwatch_state; // displays the selected counter
 
 stopwatch stopwatch_inst(
 .clk(clk_1Hz),
